@@ -1,0 +1,21 @@
+import React, { FC } from 'react';
+import { IconProps } from './types';
+import { useTheme } from '../../hooks';
+import { Icon } from '../../components/ui';
+import { rs } from '../../utils';
+
+const DeleteIcon: FC<IconProps> = ({ s = rs.font(10.5), c, styles }) => {
+  const { Colors } = useTheme();
+  const cs = c ?? Colors.error;
+  return (
+    <Icon
+      iconFamily="Ionicons"
+      name={'trash-outline'}
+      color={cs}
+      size={s}
+      styles={styles}
+    />
+  );
+};
+
+export default DeleteIcon;

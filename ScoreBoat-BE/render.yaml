@@ -1,0 +1,75 @@
+services:
+  # ── API Server (clustered) ─────────────────────────────────
+  - type: web
+    name: scoreboat-api
+    runtime: node
+    plan: standard
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    scaling:
+      minInstances: 2
+      maxInstances: 6
+      targetCPUPercent: 70
+      targetMemoryPercent: 80
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: MONGO_MAX_POOL_SIZE
+        value: "100"
+      - key: MONGO_MIN_POOL_SIZE
+        value: "20"
+      - key: MONGO_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+
+  # ── Bull Worker (dedicated job processor) ───────────────────
+  - type: worker
+    name: scoreboat-worker
+    runtime: node
+    plan: starter
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm run worker
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_MAX_POOL_SIZE
+        value: "20"
+      - key: MONGO_MIN_POOL_SIZE
+        value: "5"
+      - key: MONGO_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+
+  # ── Frontend (static site) ─────────────────────────────────
+  - type: web
+    name: scoreboat-webui
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

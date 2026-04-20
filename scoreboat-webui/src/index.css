@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+
+  button,
+  a,
+  [role="button"] {
+    @apply cursor-pointer;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-default {
+  -ms-overflow-style: auto;
+  scrollbar-width: thin;
+}
+
+.scrollbar-default::-webkit-scrollbar {
+  display: block;
+  width: 8px;
+}
+
+.scrollbar-default::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-default::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.scrollbar-default::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.dark .scrollbar-default::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.dark .scrollbar-default::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  70% {
+    transform: scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-down {
+  animation: slide-down 0.5s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+.delay-700 {
+  animation-delay: 700ms;
+}
+
+.delay-1000 {
+  animation-delay: 1000ms;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+.animate-slide-in {
+  animation: slideIn 1s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 30s linear infinite;
+}
+
+/* .animate-fade-in {
+  animation: fadeIn 1s ease-out;
+} */
+
+.animate-slide-in {
+  animation: slideIn 1s ease-out;
+}
+
+.animate-bounce-in {
+  animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  50% {
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55);
+  }
+
+  50% {
+    box-shadow: 0 0 12px 3px rgba(251, 191, 36, 0.65);
+  }
+}
+
+
+/* Light Mode */
+.react-calendar {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 12px;
+  font-family: inherit;
+}
+
+.react-calendar__tile--active {
+  background: #4f46e5 !important;
+  color: white !important;
+  border-radius: 8px;
+}
+
+.react-calendar__tile--now {
+  background: #eef2ff;
+  border-radius: 8px;
+}
+
+/* Dark Mode */
+
+.dark .react-calendar {
+  background: #0b1220;
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dark .react-calendar {
+  background: rgba(11, 18, 32, 0.9);
+  backdrop-filter: blur(12px);
+}
+
+/* Header (Month + arrows) */
+.dark .react-calendar__navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.dark .react-calendar__navigation button {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: #e5e7eb;
+  background: transparent;
+  font-size: 16px;
+  transition: all 0.2s ease;
+}
+
+
+.dark .react-calendar__navigation button:hover {
+  background: #1f2937;
+  color: #000000;
+}
+
+/* Weekday labels */
+.dark .react-calendar__month-view__weekdays {
+  color: #9ca3af;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* Day tiles */
+.dark .react-calendar__tile {
+  color: #e5e7eb;
+  background: transparent;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+/* Hover */
+.dark .react-calendar__tile:hover {
+  background: #1f2937;
+  color: #000000;
+}
+
+/* Today */
+.dark .react-calendar__tile--now {
+  background: #1e3a8a !important;
+  color: #bfdbfe !important;
+}
+
+/* Selected date */
+.dark .react-calendar__tile--active {
+  background: #6366f1 !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+}
+
+/* Disabled days */
+.dark .react-calendar__tile:disabled {
+  color: #6b7280;
+}
+
+.dark .react-calendar__navigation button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: transparent;
+  color: #FFFFFF;
+}
+
+.dark .react-calendar__navigation__label {
+  font-weight: 600;
+  color: #e5e7eb;
+  background: transparent;
+  padding: 0 8px;
+  border-radius: 8px;
+}
+
+/* Prevent label hover background */
+.dark .react-calendar__navigation__label:hover {
+  background: transparent;
+}
+
+/* Month / Year picker */
+.dark .react-calendar__year-view__months__month,
+.dark .react-calendar__decade-view__years__year {
+  color: #e5e7eb;
+  border-radius: 10px;
+}
+
+.dark .react-calendar__year-view__months__month:hover,
+.dark .react-calendar__decade-view__years__year:hover {
+  background: #1f2937;
+}

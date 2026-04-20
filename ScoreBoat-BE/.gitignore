@@ -1,0 +1,12 @@
+node_modules/
+
+package-lock.json
+
+invoices/
+
+.env
+
+# Claude Code rules and skills
+.claude/
+
+.vscode/
